@@ -2,11 +2,28 @@
 
 Show your last 90 or 365 days of [T3 Code](https://github.com/pingdotgg/t3code) activity on your GitHub profile. The card refreshes locally and publishes a single SVG without absolute token counts. This project is unofficial and independent of T3 Tools, Inc.
 
+![Yearly example with synthetic activity, providers, cache percentage and streak star](example-year.svg)
+
+## Make this card locally
+
+With Python 3.11+ and T3 CLI usage history, run these commands in a private directory. No AI, GitHub login or Python packages are needed for the preview.
+
+```sh
+git clone https://github.com/mettavector/t3-token-activity-card.git
+cd t3-token-activity-card
+python3 -EsB setup_card.py --yearly --preview-only
+```
+
+Open `preview.svg`. To customize or publish for the first time, run `python3 -EsB setup_card.py`. Press Enter for the yearly layout above, choose `90` for a simple card or `c` to pick individual extras. The wizard checks GitHub only if requested. Review the image and confirm the exact repository before publishing. It prints the README link and refresh command. Adding the link and scheduling are separate steps.
+
+<details>
+<summary>90 days with all four extras</summary>
+
 <p align="center">
   <a href="https://github.com/mettavector/t3-token-activity-card"><img src="example.svg" width="100%" align="middle" alt="T3 Token Activity Card repository — Sample heatmap showing 90 days of synthetic agent activity and an 18-day streak" /></a>
 </p>
 
-This preview uses synthetic data with all four extras enabled.
+</details>
 
 <details>
 <summary>See the default card with just the heatmap, active days and streaks</summary>
@@ -25,7 +42,7 @@ You need an existing public GitHub profile repository, Python 3.11+, Git, authen
 Install https://github.com/mettavector/t3-token-activity-card for my GitHub profile.
 Inspect the source and follow INSTALL.md. Keep my raw usage data private.
 
-Ask me to choose 90 days (default) or 365 days. In the yearly view,
+Use the included Python generator. Ask me to choose 90 or 365 days. In the yearly view,
 models and providers appear independently below the calendar.
 Ask me “Which extras should appear on your public card?” Use a multi-select
 checklist if available. Otherwise, let me reply with numbers, all, none

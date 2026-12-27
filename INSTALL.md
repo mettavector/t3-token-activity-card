@@ -2,6 +2,10 @@
 
 Use a private, persistent checkout on the computer where T3 records activity. Run as your normal user. Use one publisher per profile. Substitute your Python 3.11+ interpreter for python throughout.
 
+## Guided first install
+
+Run `python3 -EsB setup_card.py` in a fresh checkout. Check for an existing publisher before confirming. After publication, add the printed link once to your README and continue at step 4. The wizard never edits your README or creates a schedule. For a local preview only, use `--preview-only` (overwrites preview.svg). If publication fails after settings are saved, verify the remote branch and preview before retrying step 3. Keep existing installations on the changes and removal path below.
+
 ## 1. Preflight
 
 - Inspect the checkout before running it. Record the revision with `git rev-parse HEAD`. Check for an existing publisher and avoid duplicate schedules.
