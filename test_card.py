@@ -26,10 +26,11 @@ class TestCard(unittest.TestCase):
             self.assertEqual(root.find('.//{*}rect').get('height'),str(height))
             credit=[t for t in root.findall('.//{*}text') if t.text==card.CREDIT]
             self.assertEqual(len(credit),1)
-            self.assertIn('💙',credit[0].text)
+            self.assertEqual(credit[0].text,'Made with 💙 at')
+            self.assertEqual(svg.count(b't3-usage-card'),1)
             self.assertEqual(int(credit[0].get('y')),height-15)
             with self.assertRaises(ValueError):
-                publish.validate(svg.replace(b'github.com',b'example.invalid'))
+                publish.validate(svg.replace(b't3-usage-card',b'example.invalid'))
 
     def test_header(self):
         svg=card.render(card.summarize(fixture(),END))

@@ -23,7 +23,7 @@ The [generator](https://github.com/mettavector/t3-usage-card) includes its credi
 
 ```markdown
 <p align="center">
-  <a href="https://github.com/pingdotgg/t3code"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Code activity over 90 complete UTC days" /></a>
+  <a href="https://github.com/mettavector/t3-usage-card"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Code activity over 90 complete UTC days" /></a>
 </p>
 ```
 

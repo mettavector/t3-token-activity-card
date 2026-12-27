@@ -79,7 +79,7 @@ def fetch(end):
 
 OPTIONS = ('show_models','show_providers','show_cached_input','show_streak_star')
 # Fixed shapes keep custom SVG markup out of the configuration.
-CREDIT = 'Made with 💙 · Make yours at github.com/mettavector/t3-usage-card'
+CREDIT = 'Made with 💙 at'
 PROMPT = ('#0d1521','M30 27L32 25L39 32L32 39L30 37L35 32Z M39 36H46V39H39Z')
 STAR = (
     ('#ffc83d','M12 3L15 9L22 10L17 15L18 22L12 19L6 22L7 15L2 10L9 9Z'),
@@ -161,7 +161,8 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
         gap=max(60,16*len(str(n))+5) if t=='cached input' else 38
         label(x+gap,y-1,t,14,muted)
     rect(26,height-39,788,1,'#253245',0)
-    label(420,height-15,CREDIT,13,'#bdd1e6',500,'middle')
+    label(416,height-15,CREDIT,13,'#bdd1e6',500,'end')
+    label(420,height-15,'t3-usage-card',13,'#87d2ff',600)
     return ET.tostring(root,encoding='utf-8')+b'\n'
 
 def yesterday():
