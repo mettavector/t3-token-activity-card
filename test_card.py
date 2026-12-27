@@ -64,7 +64,15 @@ class TestCard(unittest.TestCase):
                     for token in labels:self.assertEqual(token in svg,enabled)
                 self.assertIn(b'day streak',svg)
                 self.assertIn(b'best streak',svg)
-                self.assertNotIn(b'#ffc83d',card.render(s|{'current':0},**opts))
+                zero=card.render(s|{'current':0},**opts)
+                publish.validate(zero)
+                self.assertNotIn(b'#ffc83d',zero)
+                self.assertEqual(zero.count(b'<path'),1)  # Terminal only
+                def streak_position(data):
+                    labels=list(card.ET.fromstring(data).iter('{http://www.w3.org/2000/svg}text'))
+                    number=labels[next(i for i,t in enumerate(labels) if t.text=='day streak')-1]
+                    return number.get('x'),number.get('y')
+                self.assertEqual(streak_position(zero),streak_position(svg))
 
     def test_hidden_values_have_no_effect(self):
         s=card.summarize(fixture(),END)

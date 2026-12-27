@@ -2,7 +2,7 @@
 
 A self-updating GitHub profile card for people who use [T3 Code](https://github.com/pingdotgg/t3code). Unofficial and independent of T3 Tools, Inc.
 
-![Sample heatmap showing 90 days of synthetic agent activity and an 18-day streak](example.svg)
+[![Sample heatmap showing 90 days of synthetic agent activity and an 18-day streak](example.svg)](https://github.com/pingdotgg/t3code)
 
 The example uses synthetic data with every option enabled. By default the card shows your daily activity pattern, active days and streaks. Provider names, model names, cache percentage and the streak star are opt-in.
 

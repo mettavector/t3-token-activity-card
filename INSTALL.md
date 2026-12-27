@@ -11,7 +11,7 @@ Use a private, persistent checkout on the computer where T3 records activity. Ru
 
 ## 2. Preview privately
 
-Copy card.example.toml to card.toml if missing. Offer the README checklist in one question, using saved settings when present. If the interface lacks checkboxes, accept a list such as `1, 4` (only those options enabled), `all`, `none` or `defaults` (the example settings). Wait for a clear response before editing. Map options 1 through 4 to `show_models`, `show_providers`, `show_cached_input` and `show_streak_star`, respectively. Keep all four Boolean keys. Rebuild the preview after any revision. The star disappears when the current streak is zero.
+Copy card.example.toml to card.toml if missing. Offer the README checklist in one question, using saved settings when present. If the interface lacks checkboxes, accept a list such as `1, 4` (only those options enabled), `all`, `none` or `defaults` (the example settings). Wait for a clear response before editing. Map options 1 through 4 to `show_models`, `show_providers`, `show_cached_input` and `show_streak_star`, respectively. Keep all four Boolean keys. Rebuild the preview after any revision. At zero days the star leaves an empty space so the streak count stays aligned.
 
 Run `python -EsB card.py` and open preview.svg locally. Show the preview, target account and planned README diff to the owner. Explain that the SVG and old revisions will be public. Obtain approval before publishing. Never commit account.txt, card.toml, preview.svg, status files, logs or local reports.
 
@@ -22,7 +22,7 @@ Run `python -EsB publish.py --initial` from the checkout. This checks the previe
 Add this once to the profile README, replacing LOGIN in both places. Preserve unrelated changes and follow repository review rules.
 
 ```markdown
-![My coding agent activity over 90 complete UTC days](https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg)
+[![My coding agent activity over 90 complete UTC days](https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg)](https://github.com/pingdotgg/t3code)
 
 [Generate your own activity card](https://github.com/mettavector/agent-activity-card)
 ```

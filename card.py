@@ -150,10 +150,11 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
         rect(555,88,1,180,'#253245',0)
         positions=[(591,y) for y in ([112,161,210,259] if show_cached_input else [128,183,238])]
     for (x,y),(n,t) in zip(positions,stats):
-        if t=='day streak' and show_streak_star and n:
-            star=ET.SubElement(g,'g',transform=f'translate({x} {y-20})')
-            for color,path in STAR:
-                ET.SubElement(star,'path',d=path,fill=color)
+        if t=='day streak' and show_streak_star:
+            if n:
+                star=ET.SubElement(g,'g',transform=f'translate({x} {y-20})')
+                for color,path in STAR:
+                    ET.SubElement(star,'path',d=path,fill=color)
             x+=29
         label(x,y,n,21,'#87d2ff',700)
         gap=max(60,16*len(str(n))+5) if t=='cached input' else 38
