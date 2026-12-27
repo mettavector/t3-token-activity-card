@@ -1,0 +1,9 @@
+.local/
+__pycache__/
+preview.svg
+run.lock
+status.json
+status.tmp
+card.toml
+account.txt
+*.log
