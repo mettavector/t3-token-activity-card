@@ -1,17 +1,24 @@
-# Agent Activity Card
+# T3 Usage Card
 
-A self-updating GitHub profile card for people who use [T3 Code](https://github.com/pingdotgg/t3code). Unofficial and independent of T3 Tools, Inc.
+Show your last 90 days of [T3 Code](https://github.com/pingdotgg/t3code) activity on your GitHub profile. The card refreshes locally and publishes a single SVG without absolute token counts. This project is unofficial and independent of T3 Tools, Inc.
 
 [![Sample heatmap showing 90 days of synthetic agent activity and an 18-day streak](example.svg)](https://github.com/pingdotgg/t3code)
 
-The example uses synthetic data with every option enabled. By default the card shows your daily activity pattern, active days and streaks. Provider names, model names, cache percentage and the streak star are opt-in.
+This preview uses synthetic data with all four extras enabled. Click the card to visit T3 Code.
+
+<details>
+<summary>See the default card with just the heatmap, active days and streaks</summary>
+
+[![Default T3 Usage Card with synthetic activity](example-default.svg)](https://github.com/pingdotgg/t3code)
+
+</details>
 
 ## Install with one prompt
 
-Paste this into a coding agent with local terminal access.
+You need an existing public GitHub profile repository, Python 3.11+, Git, authenticated GitHub CLI and the T3 CLI. Paste this into a coding agent on the computer where you use T3 Code.
 
 ```text
-Install https://github.com/mettavector/agent-activity-card for my GitHub profile.
+Install https://github.com/mettavector/t3-usage-card for my GitHub profile.
 Inspect the source and follow INSTALL.md. Keep my raw usage data private.
 
 Ask me “Which extras should appear on your public card?” Use a multi-select
@@ -21,12 +28,12 @@ or defaults. Start with my saved choices or these first-install defaults.
 [ ] 1. Model names and token shares
 [ ] 2. Provider names and token shares
 [ ] 3. Percentage of input served from cache
-[ ] 4. Flat gold star beside an active streak
+[ ] 4. Flat gold star beside an active streak (blank space at zero)
 
 Always show the heatmap, active days and streaks. Wait for my choices,
 then show me a local preview. Let me revise it and confirm the destination
-and design before publishing. Schedule a daily morning refresh on this
-computer, alert me only on failure, and verify the published image and schedule.
+and design before publishing. Link the image to https://github.com/pingdotgg/t3code.
+Schedule a daily morning refresh on this computer, alert me only on failure, and verify the published image and schedule.
 ```
 
 [Manual installation and removal](INSTALL.md) · [Display options](card.example.toml) · [T3 usage documentation](https://github.com/pingdotgg/t3code/blob/main/docs/user/usage.md)
@@ -46,4 +53,4 @@ Python reads a local T3 token report and draws a self-contained SVG. Git publish
 
 Python 3.11+, Git, GitHub CLI and a working T3 CLI with UTC token report contract v6. Tested locally on macOS. Linux and Windows scheduling instructions are experimental. Desktop notifications are best effort and require an active session. A machine that never wakes cannot report a missed run.
 
-Run `python -B -m unittest` for offline tests, including a disposable local Git remote. Run `python -B example.py` to regenerate the synthetic demo.
+Run `python -B -m unittest` for offline tests, including a disposable local Git remote. Run `python -B example.py` to regenerate the synthetic previews.

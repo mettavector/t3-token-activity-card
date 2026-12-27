@@ -19,6 +19,9 @@ totals={key:sum(row['totals'][key] for row in rows) for key in rows[0]['totals']
 data=dict(sinceDay=str(end-89*DAY),untilDay=str(end),timeZone='UTC',contractVersion=6,
           sources=[dict(status='ok',malformedRecords=0,skippedFiles=0)],accessRequests=[],
           buckets=rows,totals=totals,totalTokens=sum(totals.values()))
-svg=render(summarize(data,end),show_streak_star=True)
-validate(svg)
-Path(__file__).with_name('example.svg').write_bytes(svg)
+summary=summarize(data,end)
+for filename,extras in [('example.svg',True),('example-default.svg',False)]:
+    svg=render(summary,show_models=extras,show_providers=extras,
+               show_cached_input=extras,show_streak_star=extras)
+    validate(svg)
+    Path(__file__).with_name(filename).write_bytes(svg)

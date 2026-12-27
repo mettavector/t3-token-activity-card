@@ -17,11 +17,11 @@ def daily():
     message='Activity card refresh failed. Check the local installation.'
     print(message,file=sys.stderr)
     if sys.platform=='darwin':
-        command=['osascript','-e',f'display notification "{message}" with title "Agent Activity Card"']
+        command=['osascript','-e',f'display notification "{message}" with title "T3 Usage Card"']
     elif os.name=='nt':
         command=['msg',os.environ.get('USERNAME',''),message]
     else:
-        command=['notify-send','Agent Activity Card',message]
+        command=['notify-send','T3 Usage Card',message]
     try:
         subprocess.run(command,timeout=10,capture_output=True)
     except (OSError,subprocess.TimeoutExpired):

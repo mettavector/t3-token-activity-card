@@ -1,4 +1,4 @@
-# Install Agent Activity Card
+# Install T3 Usage Card
 
 Use a private, persistent checkout on the computer where T3 records activity. Run as your normal user. Use one publisher per profile. Substitute your Python 3.11+ interpreter for python throughout.
 
@@ -24,7 +24,7 @@ Add this once to the profile README, replacing LOGIN in both places. Preserve un
 ```markdown
 [![My coding agent activity over 90 complete UTC days](https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg)](https://github.com/pingdotgg/t3code)
 
-[Generate your own activity card](https://github.com/mettavector/agent-activity-card)
+[Generate your own activity card](https://github.com/mettavector/t3-usage-card)
 ```
 
 Verify the remote image with `gh api 'repos/LOGIN/LOGIN/contents/activity.svg?ref=t3-activity' --jq .sha` against `git hash-object preview.svg`. Check the README link and the rendered profile. GitHub may cache the last image.
