@@ -95,7 +95,7 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
     if show_models: panels.append(('Models',s['models']))
     step=(34,28,19)[len(panels)]
     height=324 if panels else 280
-    root=ET.Element('svg',xmlns='http://www.w3.org/2000/svg',width='840',height=str(height),viewBox=f'0 0 840 {height}',role='img')
+    root=ET.Element('svg',xmlns='http://www.w3.org/2000/svg',width='840',height=str(height),viewBox=f'0 0 840 {height}',preserveAspectRatio='none',role='img')
     ET.SubElement(root,'title').text='T3 Code · 90 days of token activity'
     ET.SubElement(root,'desc').text=f"{s['active']} active days. Current streak {s['current']} days. Best streak {s['best']} days. Relative daily volume by quartile. UTC."
     g=ET.SubElement(root,'g',{'font-family':"system-ui, -apple-system, 'Segoe UI', sans-serif"})

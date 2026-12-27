@@ -16,6 +16,16 @@ def fixture():
         sources=[dict(status='ok',malformedRecords=0,skippedFiles=0)],totalTokens=520,totals={k:5*v for k,v in rows[0]['totals'].items()})
 
 class TestCard(unittest.TestCase):
+    def test_card_and_footer_fill_rounded_viewports(self):
+        # Independently rounded image heights must not produce side gutters.
+        summary=card.summarize(fixture(),END)
+        footer=Path(__file__).with_name('footer.svg').read_bytes()
+        for svg in (footer,card.render(summary),
+                    card.render(summary,show_models=False,show_providers=False)):
+            root=card.ET.fromstring(svg)
+            self.assertEqual(root.get('width'),'840')
+            self.assertEqual(root.get('preserveAspectRatio'),'none')
+
     def test_header(self):
         svg=card.render(card.summarize(fixture(),END))
         nodes=list(card.ET.fromstring(svg).iter())

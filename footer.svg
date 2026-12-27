@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="39" viewBox="0 0 840 39" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="39" viewBox="0 0 840 39" preserveAspectRatio="none" role="img">
   <title>Made with t3-usage-card</title>
   <path fill="#0d1521" d="M0 0H840V23Q840 39 824 39H16Q0 39 0 23Z"/>
   <path stroke="#253245" d="M26 .5H814"/>
