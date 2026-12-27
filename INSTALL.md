@@ -33,7 +33,7 @@ Verify the remote image with `gh api 'repos/LOGIN/LOGIN/contents/activity.svg?re
 
 Check T3 automations and local OS schedules for this profile. Keep a working schedule in place. If one is broken, diagnose it before replacing it. Never run two publishers for the same profile.
 
-For a new install, create a recurring automation in T3 Code on the machine that holds the usage data. Choose 08:17 local time every day, including weekends. Use the same account and CLI paths as the preview. Replace both paths in this task prompt with verified absolute paths and adapt quoting to the local shell.
+For a new install, create a recurring automation in T3 Code on the machine that holds the usage data. Schedule it for every morning, including weekends. Use the same account and CLI paths as the preview. Replace both paths in this task prompt with verified absolute paths and adapt quoting to the local shell.
 
 ```text
 Run only "/absolute/path/to/python" -EsB "/absolute/path/to/publish.py" --daily
@@ -50,9 +50,9 @@ Use this option only when requested. It runs Python directly without a recurring
 
 Use absolute paths for the interpreter and daily.py. Ensure the task PATH includes the directories of git, gh and t3. Use the same operating system account and home directory as the preview. Keep the checkout private and never auto-pull code before a scheduled run.
 
-- **macOS** — Create a user LaunchAgent in ~/Library/LaunchAgents with a unique Label, ProgramArguments array containing the absolute Python path, -EsB and the absolute daily.py path, EnvironmentVariables containing PATH, and StartCalendarInterval with Hour 8 and Minute 17. Validate with plutil -lint. Bootstrap in the current gui domain and kickstart once. Check launchctl print for the exit code.
-- **Linux** — Use a systemd user oneshot service with the same command and explicit PATH. Add a matching user timer with OnCalendar=*-*-* 08:17:00 and Persistent=true. Enable the timer with systemctl --user enable --now, start the service once and inspect the result and next firing.
-- **Windows** — Use Task Scheduler under the logged-in user with no elevation. Set the program to the absolute python.exe path and arguments to -EsB followed by the quoted absolute daily.py path. Trigger daily at 08:17 local time and enable missed-start recovery. Run once and inspect Last Run Result and Next Run Time.
+- **macOS** — Create a user LaunchAgent in ~/Library/LaunchAgents with a unique Label, ProgramArguments array containing the absolute Python path, -EsB and the absolute daily.py path, EnvironmentVariables containing PATH, and StartCalendarInterval set to run every morning. Validate with plutil -lint. Bootstrap in the current gui domain and kickstart once. Check launchctl print for the exit code.
+- **Linux** — Use a systemd user oneshot service with the same command and explicit PATH. Add a matching user timer with OnCalendar set to run every morning and Persistent=true. Enable the timer with systemctl --user enable --now, start the service once and inspect the result and next firing.
+- **Windows** — Use Task Scheduler under the logged-in user with no elevation. Set the program to the absolute python.exe path and arguments to -EsB followed by the quoted absolute daily.py path. Trigger every morning and enable missed-start recovery. Run once and inspect Last Run Result and Next Run Time.
 
 Verify the scheduled environment can locate the CLIs. A same-day success skips collection, so check status.json after the next UTC date change to confirm a genuinely unattended refresh. Record the installed schedule name and location for removal. A failed run leaves the last image in place and attempts a local alert via osascript, notify-send or msg. Verify notification availability separately. No email is sent.
 

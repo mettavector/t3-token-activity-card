@@ -40,7 +40,7 @@ and design before publishing. Link the image to https://github.com/pingdotgg/t3c
 Use the two adjacent linked images in INSTALL.md to keep the credit clickable.
 Check for an existing refresh schedule first. If one exists, keep it and
 verify it. Otherwise, create a T3 Code automation to run publish.py --daily
-at 08:17 every morning (local time) on this computer, following INSTALL.md.
+every morning on this computer, following INSTALL.md.
 If T3 scheduling is unavailable, ask before using an OS scheduler.
 Verify the published image and next run time. Alert me only on failure.
 ```
