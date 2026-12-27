@@ -1,3 +1,5 @@
+# Choose 90 or 365 complete UTC days.
+window_days = 90
 show_models = false
 show_providers = false
 show_cached_input = false

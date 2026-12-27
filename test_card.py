@@ -112,13 +112,62 @@ class TestCard(unittest.TestCase):
                     svg.replace(b'<path ',b'<path onclick="private" ')]:
             with self.assertRaises(ValueError):publish.validate(bad)
 
+    def test_year(self):
+        data=fixture()
+        data['sinceDay']=str(END-364*card.DAY)
+        base=data['buckets'][0]
+        data['buckets']=[dict(base,day=str(END-i*card.DAY)) for i in range(365)]
+        data['totals']={k:v*365 for k,v in base['totals'].items()}
+        data['totalTokens']=104*365
+        s=card.summarize(data,END,365)
+        self.assertEqual((s['active'],s['best'],s['current']),(365,365,365))
+        for flags in itertools.product((False,True),repeat=4):
+            opts=dict(zip(card.OPTIONS,flags))
+            svg=card.render(s,window_days=365,**opts)
+            publish.validate(svg)
+            self.assertEqual(b'Providers' in svg,opts['show_providers'])
+            self.assertEqual(b'Models' in svg,opts['show_models'])
+            self.assertNotIn(b'key-never-print',svg)
+            cells=[r for r in card.ET.fromstring(svg).findall('.//{*}rect')
+                   if r.get('width')=='11' and 100<=int(r.get('y'))<196]
+            self.assertEqual(len(cells),365)
+            self.assertEqual(len({r.get('x') for r in cells}),53)
+        with self.assertRaises(ValueError):card.summarize(data,END)
+        with self.assertRaises(ValueError):publish.validate(svg.replace(b'365 active',b'366 active'))
+
+    def test_year_empty_saturday_and_provider_groups(self):
+        data=fixture()
+        data['sinceDay']=str(END-364*card.DAY)
+        s=card.summarize(data,END,365)
+        s['providers']=[('Codex','96%',96),('Antigravity','4%',4),('OpenCode','<1%',0)]
+        svg=card.render(s,window_days=365,show_models=False)
+        publish.validate(svg)
+        root=card.ET.fromstring(svg)
+        rects=root.findall('.//{*}rect')
+        self.assertFalse(any(r.get('x')=='65' and r.get('y')=='184' for r in rects))
+        self.assertEqual(sum(r.get('height')=='32' for r in rects),3)
+        self.assertIn(b'Providers',svg)
+        self.assertNotIn(b'Models',svg)
+        self.assertEqual(len(s['levels']),365)
+
+    def test_year_fetch(self):
+        data=fixture()
+        data['sinceDay']=str(END-364*card.DAY)
+        with patch.object(card.subprocess,'run') as run:
+            run.return_value.stdout=card.json.dumps(data)
+            s=card.fetch(END,365)
+            self.assertEqual(run.call_args.args[0][-4:],['--since',data['sinceDay'],'--until',str(END)])
+            self.assertEqual((len(s['levels']),s['active']),(365,5))
+
     def test_settings(self):
         with TemporaryDirectory() as d:
             p=Path(d)/'card.toml'
             valid=''.join(k+' = false\n' for k in card.OPTIONS)
             p.write_text(valid)
             self.assertFalse(any(card.settings(p).values()))
-            for bad in ['',valid+'extra = true',valid.replace('false','"false"'),valid+valid]:
+            p.write_text(valid+'window_days = 365')
+            self.assertEqual(card.settings(p)['window_days'],365)
+            for bad in [valid+'window_days = 366',valid+'window_days = true','',valid+'extra = true',valid.replace('false','"false"'),valid+valid]:
                 p.write_text(bad)
                 with self.assertRaises(ValueError):card.settings(p)
 

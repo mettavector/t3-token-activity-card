@@ -11,7 +11,7 @@ Use a private, persistent checkout on the computer where T3 records activity. Ru
 
 ## 2. Preview privately
 
-Copy card.example.toml to card.toml if missing. Offer the README checklist in one question, using saved settings when present. If the interface lacks checkboxes, accept a list such as `1, 4` (only those options enabled), `all`, `none` or `defaults` (the example settings). Wait for a clear response before editing. Map options 1 through 4 to `show_models`, `show_providers`, `show_cached_input` and `show_streak_star`, respectively. Keep all four Boolean keys. Rebuild the preview after any revision. At zero days the star leaves an empty space so the streak count stays aligned.
+Copy card.example.toml to card.toml if missing. Set `window_days` to 90 or 365 based on the user’s choice. Older configs default to 90. Offer the README checklist in one question, using saved settings when present. If the interface lacks checkboxes, accept a list such as `1, 4` (only those options enabled), `all`, `none` or `defaults` (the example settings). Wait for a clear response before editing. Map options 1 through 4 to `show_models`, `show_providers`, `show_cached_input` and `show_streak_star`, respectively. Keep all four Boolean keys. Rebuild the preview after any revision. At zero days the star leaves an empty space so the streak count stays aligned.
 
 Run `python -EsB card.py` and open preview.svg locally. Show the preview, target account and planned README diff to the owner. Explain that the SVG and old revisions will be public. Obtain approval before publishing. Never commit account.txt, card.toml, preview.svg, status files, logs or local reports.
 
@@ -23,7 +23,7 @@ The [generator](https://github.com/mettavector/t3-token-activity-card) includes 
 
 ```markdown
 <p align="center">
-  <a href="https://github.com/mettavector/t3-token-activity-card"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Token Activity Card repository — T3 Code activity over 90 complete UTC days" /></a>
+  <a href="https://github.com/mettavector/t3-token-activity-card"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Token Activity Card repository — T3 Code activity over the selected UTC window" /></a>
 </p>
 ```
 

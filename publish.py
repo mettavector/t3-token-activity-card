@@ -26,14 +26,15 @@ def destination(login):
     return f'https://github.com/{login}/{login}.git'
 
 def validate(svg):
-    require(len(svg)<24000)
+    require(len(svg)<48000)
     xml=ET.fromstring(svg)
-    labels={CREDIT,'T3 Code','Token activity','Unofficial','T3 Code · 90 days of token activity','Less','More',
+    labels={CREDIT,'No record','T3 Code · 365 days of token activity','T3 Code','Token activity','Unofficial','T3 Code · 90 days of token activity','Less','More',
             'Mon','Wed','Fri','Providers','Models','Other','active days','day streak',
             'best streak (days)','cached input','—',*MODELS.values(),*PROVIDERS.values()}
     month='(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)'
     date=month+r' [0-3][0-9], 20[0-9]{2}'
     ns='{http://www.w3.org/2000/svg}'
+    count=r'(?:[0-9]{1,2}|[12][0-9]{2}|3[0-5][0-9]|36[0-5])'
     for el in xml.iter():
         if el.tag==ns+'tspan':
             require(el.attrib=={'fill':'#80bfff','text-decoration':'underline'})
@@ -48,16 +49,16 @@ def validate(svg):
             if k in {'x','y','width','height','rx','font-size','font-weight'}:
                 require(re.fullmatch(r'\d{1,3}',v))
             elif k=='transform':
-                require(el.tag==ns+'g' and v in ('translate(220 285)','translate(305 285)',
+                require(el.tag==ns+'g' and v in ('translate(220 252)','translate(305 252)','translate(220 285)','translate(305 285)',
                                                   'translate(591 141)','translate(591 163)'))
             elif k=='fill': require(re.fullmatch('#[a-f0-9]{6}',v))
-            else: require(v in {'viewBox':['0 0 840 363','0 0 840 319'],'preserveAspectRatio':['none'],'role':['img'],'text-anchor':['start','end','middle'],
+            else: require(v in {'viewBox':['0 0 840 332','0 0 840 380','0 0 840 428','0 0 840 363','0 0 840 319'],'preserveAspectRatio':['none'],'role':['img'],'text-anchor':['start','end','middle'],
                                'font-family':["system-ui, -apple-system, 'Segoe UI', sans-serif"]}.get(k,[]))
         t=el.text
         if t and t not in labels:
             require(re.fullmatch(month,t) or re.fullmatch(date+'  –  '+date+'   ·   UTC',t)
-                    or re.fullmatch(r'\d{1,2}|[<>]?\d{1,2}%|100%',t)
-                    or re.fullmatch(r'\d{1,2} active days\. Current streak \d{1,2} days\. Best streak \d{1,2} days\. Relative daily volume by quartile\. UTC\.',t))
+                    or re.fullmatch(count+r'|[<>]?\d{1,2}%|100%',t)
+                    or re.fullmatch(rf'{count} active days\. Current streak {count} days\. Best streak {count} days\. Relative daily volume by quartile\. UTC\.',t))
         require(not el.tail)
     require(b'<!--' not in svg and b'<?' not in svg and b'<!' not in svg)
 
@@ -117,7 +118,7 @@ def update():
     options=settings(ROOT/'card.toml')
     end=yesterday()
     if sys.argv[1:]==['--initial']:
-        s=fetch(end)
+        s=fetch(end,options.get('window_days',90))
         svg=render(s,**options)
         require(svg==(ROOT/'preview.svg').read_bytes())
         result=deliver(svg,initial=True)
@@ -126,7 +127,7 @@ def update():
                 and state.get('result') in ['published','unchanged']):
             return
         try:
-            s=fetch(end)
+            s=fetch(end,options.get('window_days',90))
             require(s['source_count'] >= state.get('source_count',0))
             result=deliver(render(s,**options))
         except Exception as err:

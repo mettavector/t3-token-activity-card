@@ -1,6 +1,6 @@
 # T3 Token Activity Card
 
-Show your last 90 days of [T3 Code](https://github.com/pingdotgg/t3code) activity on your GitHub profile. The card refreshes locally and publishes a single SVG without absolute token counts. This project is unofficial and independent of T3 Tools, Inc.
+Show your last 90 or 365 days of [T3 Code](https://github.com/pingdotgg/t3code) activity on your GitHub profile. The card refreshes locally and publishes a single SVG without absolute token counts. This project is unofficial and independent of T3 Tools, Inc.
 
 <p align="center">
   <a href="https://github.com/mettavector/t3-token-activity-card"><img src="example.svg" width="100%" align="middle" alt="T3 Token Activity Card repository — Sample heatmap showing 90 days of synthetic agent activity and an 18-day streak" /></a>
@@ -25,6 +25,8 @@ You need an existing public GitHub profile repository, Python 3.11+, Git, authen
 Install https://github.com/mettavector/t3-token-activity-card for my GitHub profile.
 Inspect the source and follow INSTALL.md. Keep my raw usage data private.
 
+Ask me to choose 90 days (default) or 365 days. In the yearly view,
+models and providers appear independently below the calendar.
 Ask me “Which extras should appear on your public card?” Use a multi-select
 checklist if available. Otherwise, let me reply with numbers, all, none
 or defaults. Start with my saved choices or these first-install defaults.
@@ -51,7 +53,7 @@ Verify the published image and next run time. Alert me only on failure.
 
 Python reads a local T3 token report and draws a self-contained SVG. Git publishes only activity.svg on a dedicated branch of your existing profile repository. The credit is part of the same image. The setup prompt uses a T3 Code automation for new installs. Each run can consume agent tokens. If you prefer zero recurring AI calls, choose the optional OS scheduler in [INSTALL.md](INSTALL.md#optional-os-scheduler).
 
-- Each square represents one of the last 90 complete UTC days on this machine. Brighter blues mean higher token volume relative to other active days. Empty squares mean no recorded activity.
+- Each square represents one complete UTC day in the chosen window on this machine. Brighter blues mean higher token volume relative to other active days. Empty squares mean no recorded activity. Missing history and inactive days look the same.
 - The current streak ends yesterday UTC. Both streaks are limited to the displayed window.
 - Shares include cached input, cache creation, uncached input and output. Reasoning is already included in output. The cache percentage uses all input as its denominator. Unrecognized categories and those outside the top three appear as Other.
 - T3 may include local provider sessions outside its UI. Activity does not measure productivity, spending or remaining quota.
