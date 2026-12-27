@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parent
 BRANCH='t3-activity'
 FILE='activity.svg'
 GH=shutil.which('gh') or 'gh'
-SUBJECT='Refresh T3 activity card'
+SUBJECT='Refresh T3 token activity card'
 ENV={k:os.environ[k] for k in ('PATH','HOME','USERPROFILE','APPDATA','LOCALAPPDATA','SYSTEMROOT',
                               'SystemRoot','TEMP','TMP','XDG_CONFIG_HOME','XDG_RUNTIME_DIR',
                               'DBUS_SESSION_BUS_ADDRESS','GH_CONFIG_DIR') if k in os.environ}
@@ -37,7 +37,7 @@ def validate(svg):
     for el in xml.iter():
         if el.tag==ns+'tspan':
             require(el.attrib=={'fill':'#80bfff','text-decoration':'underline'})
-            require(el.text=='t3-activity-card' and not el.tail and not len(el))
+            require(el.text=='t3-token-activity-card' and not el.tail and not len(el))
             continue
         if el.tag==ns+'path':
             require(set(el.attrib)=={'d','fill'} and (el.get('fill'),el.get('d')) in (*STAR,PROMPT))

@@ -164,7 +164,7 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
         label(x+gap,y-1,t,14,muted)
     rect(26,height-39,788,1,'#253245',0)
     credit=label(420,height-15,CREDIT,12,'#8798ad',400,'middle')
-    ET.SubElement(credit,'tspan',{'fill':'#80bfff','text-decoration':'underline'}).text='t3-activity-card'
+    ET.SubElement(credit,'tspan',{'fill':'#80bfff','text-decoration':'underline'}).text='t3-token-activity-card'
     return ET.tostring(root,encoding='utf-8')+b'\n'
 
 def yesterday():
