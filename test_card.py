@@ -19,8 +19,9 @@ class TestCard(unittest.TestCase):
     def test_header(self):
         svg=card.render(card.summarize(fixture(),END))
         nodes=list(card.ET.fromstring(svg).iter())
-        labels=[e for e in nodes if e.text in ('T3 Code','Token activity · Unofficial')]
-        self.assertEqual([(e.get('y'),e.get('font-size')) for e in labels],[('39','20')]*2)
+        labels=[e for e in nodes if e.text in ('T3 Code','Token activity','Unofficial')]
+        self.assertEqual([(e.get('y'),e.get('font-size')) for e in labels],[('39','20')]*2+[('39','13')])
+        self.assertEqual(labels[-1].get('fill'),'#bbc5d1')
         self.assertIn(card.PROMPT[1].encode(),svg)
         with self.assertRaises(ValueError):
             publish.validate(svg.replace(b'M30 27',b'M30 28'))

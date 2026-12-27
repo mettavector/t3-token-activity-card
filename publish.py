@@ -28,7 +28,7 @@ def destination(login):
 def validate(svg):
     require(len(svg)<24000)
     xml=ET.fromstring(svg)
-    labels={'T3 Code','Token activity · Unofficial','T3 Code · 90 days of token activity','Less','More',
+    labels={'T3 Code','Token activity','Unofficial','T3 Code · 90 days of token activity','Less','More',
             'Mon','Wed','Fri','Providers','Models','Other','active days','day streak',
             'best streak (days)','cached input','—',*MODELS.values(),*PROVIDERS.values()}
     month='(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)'

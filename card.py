@@ -106,11 +106,13 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
             'text-anchor':align,'fill':c}).text=str(t)
     muted='#a2b3c9'
     rect(0,0,840,height,'#0d1521',16)
-    # All header text uses the same cap height and baseline. Icon center is y=32.
+    # The linked credit strip completes the bottom corners.
+    rect(0,height-16,840,16,'#0d1521',0)
     rect(25,19,26,26,'#69beff',7)
     ET.SubElement(g,'path',fill=PROMPT[0],d=PROMPT[1])
     label(62,39,'T3 Code',20,weight=700)
-    label(163,39,'Token activity · Unofficial',20,muted)
+    label(163,39,'Token activity',20,muted)
+    label(310,39,'Unofficial',13,'#bbc5d1',400)
     label(813,37,s['start'].strftime('%b %d, %Y')+'  –  '+s['end'].strftime('%b %d, %Y')+'   ·   UTC',14,muted,500,'end')
     rect(26,61,788,1,'#253245',0)
     offset=(s['start'].weekday()+1)%7

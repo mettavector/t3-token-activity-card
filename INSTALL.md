@@ -23,11 +23,7 @@ Add this once to the profile README, replacing LOGIN in both places. Preserve un
 
 ```markdown
 <p align="center">
-  <a href="https://github.com/pingdotgg/t3code">
-    <img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" alt="T3 Code activity over 90 complete UTC days" />
-  </a>
-  <br />
-  <sub>Usage from <a href="https://github.com/pingdotgg/t3code">T3 Code</a> · Made with <a href="https://github.com/mettavector/t3-usage-card">t3-usage-card</a></sub>
+  <a href="https://github.com/pingdotgg/t3code"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Code activity over 90 complete UTC days" /></a><a href="https://github.com/mettavector/t3-usage-card"><img src="https://raw.githubusercontent.com/mettavector/t3-usage-card/main/footer.svg" width="100%" align="middle" alt="Made with t3-usage-card" /></a>
 </p>
 ```
 
