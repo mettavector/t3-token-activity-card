@@ -33,6 +33,7 @@ or defaults. Start with my saved choices or these first-install defaults.
 Always show the heatmap, active days and streaks. Wait for my choices,
 then show me a local preview. Let me revise it and confirm the destination
 and design before publishing. Link the image to https://github.com/pingdotgg/t3code.
+Include the small linked footer from INSTALL.md below the card.
 Schedule a daily morning refresh on this computer, alert me only on failure, and verify the published image and schedule.
 ```
 

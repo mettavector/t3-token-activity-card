@@ -22,9 +22,13 @@ Run `python -EsB publish.py --initial` from the checkout. This checks the previe
 Add this once to the profile README, replacing LOGIN in both places. Preserve unrelated changes and follow repository review rules.
 
 ```markdown
-[![My coding agent activity over 90 complete UTC days](https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg)](https://github.com/pingdotgg/t3code)
-
-[Generate your own activity card](https://github.com/mettavector/t3-usage-card)
+<p align="center">
+  <a href="https://github.com/pingdotgg/t3code">
+    <img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" alt="T3 Code activity over 90 complete UTC days" />
+  </a>
+  <br />
+  <sub>Usage from <a href="https://github.com/pingdotgg/t3code">T3 Code</a> · Made with <a href="https://github.com/mettavector/t3-usage-card">t3-usage-card</a></sub>
+</p>
 ```
 
 Verify the remote image with `gh api 'repos/LOGIN/LOGIN/contents/activity.svg?ref=t3-activity' --jq .sha` against `git hash-object preview.svg`. Check the README link and the rendered profile. GitHub may cache the last image.
