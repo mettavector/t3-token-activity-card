@@ -79,7 +79,7 @@ def fetch(end):
 
 OPTIONS = ('show_models','show_providers','show_cached_input','show_streak_star')
 # Fixed shapes keep custom SVG markup out of the configuration.
-CREDIT = 'made with 💙 at t3-activity-card'
+CREDIT = 'made with 💙 at '
 PROMPT = ('#0d1521','M30 27L32 25L39 32L32 39L30 37L35 32Z M39 36H46V39H39Z')
 STAR = (
     ('#ffc83d','M12 3L15 9L22 10L17 15L18 22L12 19L6 22L7 15L2 10L9 9Z'),
@@ -103,8 +103,10 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
     def rect(x,y,w,h,c,r=2):
         ET.SubElement(g,'rect',x=str(x),y=str(y),width=str(w),height=str(h),rx=str(r),fill=c)
     def label(x,y,t,size=14,c='#e6edf5',weight=500,align='start'):
-        ET.SubElement(g,'text',{'x':str(x),'y':str(y),'font-size':str(size),'font-weight':str(weight),
-            'text-anchor':align,'fill':c}).text=str(t)
+        node=ET.SubElement(g,'text',{'x':str(x),'y':str(y),'font-size':str(size),'font-weight':str(weight),
+            'text-anchor':align,'fill':c})
+        node.text=str(t)
+        return node
     muted='#a2b3c9'
     rect(0,0,840,height,'#0d1521',16)
     rect(25,19,26,26,'#69beff',7)
@@ -161,7 +163,8 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
         gap=max(60,16*len(str(n))+5) if t=='cached input' else 38
         label(x+gap,y-1,t,14,muted)
     rect(26,height-39,788,1,'#253245',0)
-    label(420,height-15,CREDIT,12,'#8798ad',400,'middle')
+    credit=label(420,height-15,CREDIT,12,'#8798ad',400,'middle')
+    ET.SubElement(credit,'tspan',{'fill':'#80bfff','text-decoration':'underline'}).text='t3-activity-card'
     return ET.tostring(root,encoding='utf-8')+b'\n'
 
 def yesterday():

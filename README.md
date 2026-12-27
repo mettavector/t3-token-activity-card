@@ -3,7 +3,7 @@
 Show your last 90 days of [T3 Code](https://github.com/pingdotgg/t3code) activity on your GitHub profile. The card refreshes locally and publishes a single SVG without absolute token counts. This project is unofficial and independent of T3 Tools, Inc.
 
 <p align="center">
-  <a href="https://github.com/mettavector/t3-activity-card"><img src="example.svg" width="100%" align="middle" alt="Sample heatmap showing 90 days of synthetic agent activity and an 18-day streak" /></a>
+  <a href="https://github.com/mettavector/t3-activity-card"><img src="example.svg" width="100%" align="middle" alt="T3 Activity Card repository — Sample heatmap showing 90 days of synthetic agent activity and an 18-day streak" /></a>
 </p>
 
 This preview uses synthetic data with all four extras enabled.
@@ -12,7 +12,7 @@ This preview uses synthetic data with all four extras enabled.
 <summary>See the default card with just the heatmap, active days and streaks</summary>
 
 <p align="center">
-  <a href="https://github.com/mettavector/t3-activity-card"><img src="example-default.svg" width="100%" align="middle" alt="Default T3 Activity Card with synthetic activity" /></a>
+  <a href="https://github.com/mettavector/t3-activity-card"><img src="example-default.svg" width="100%" align="middle" alt="T3 Activity Card repository — Default T3 Activity Card with synthetic activity" /></a>
 </p>
 
 </details>

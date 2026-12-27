@@ -23,7 +23,7 @@ The [generator](https://github.com/mettavector/t3-activity-card) includes its cr
 
 ```markdown
 <p align="center">
-  <a href="https://github.com/mettavector/t3-activity-card"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Code activity over 90 complete UTC days" /></a>
+  <a href="https://github.com/mettavector/t3-activity-card"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Activity Card repository — T3 Code activity over 90 complete UTC days" /></a>
 </p>
 ```
 

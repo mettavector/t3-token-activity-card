@@ -35,6 +35,10 @@ def validate(svg):
     date=month+r' [0-3][0-9], 20[0-9]{2}'
     ns='{http://www.w3.org/2000/svg}'
     for el in xml.iter():
+        if el.tag==ns+'tspan':
+            require(el.attrib=={'fill':'#80bfff','text-decoration':'underline'})
+            require(el.text=='t3-activity-card' and not el.tail and not len(el))
+            continue
         if el.tag==ns+'path':
             require(set(el.attrib)=={'d','fill'} and (el.get('fill'),el.get('d')) in (*STAR,PROMPT))
             require(not el.text and not el.tail and not len(el))

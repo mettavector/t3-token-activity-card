@@ -26,10 +26,15 @@ class TestCard(unittest.TestCase):
             self.assertEqual(root.find('.//{*}rect').get('height'),str(height))
             credit=[t for t in root.findall('.//{*}text') if t.text==card.CREDIT]
             self.assertEqual(len(credit),1)
-            self.assertEqual(credit[0].text,'made with 💙 at t3-activity-card')
+            self.assertEqual(''.join(credit[0].itertext()),'made with 💙 at t3-activity-card')
             self.assertEqual(credit[0].get('fill'),'#8798ad')
             self.assertEqual(credit[0].get('text-anchor'),'middle')
-            self.assertEqual(svg.count(b't3-activity-card'),1)
+            link=credit[0].find('{*}tspan')
+            self.assertEqual(link.text,'t3-activity-card')
+            self.assertEqual(link.get('text-decoration'),'underline')
+            self.assertEqual(link.get('fill'),'#80bfff')
+            with self.assertRaises(ValueError):
+                publish.validate(svg.replace(b'<tspan ',b'<tspan onclick="unexpected" '))
             self.assertEqual(int(credit[0].get('y')),height-15)
             with self.assertRaises(ValueError):
                 publish.validate(svg.replace(b't3-activity-card',b'example.invalid'))
