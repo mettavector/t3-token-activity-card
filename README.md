@@ -10,7 +10,24 @@ The example uses synthetic data with every option enabled. By default the card s
 
 Paste this into a coding agent with local terminal access.
 
-> Install https://github.com/mettavector/agent-activity-card for my GitHub profile. Inspect the source and follow INSTALL.md. Ask which stats I want visible. Show me the local preview and confirm the destination before publishing. Set up a daily morning refresh on this computer and alert me only on failure. Verify the published image and schedule. Keep my raw usage data private.
+```text
+Install https://github.com/mettavector/agent-activity-card for my GitHub profile.
+Inspect the source and follow INSTALL.md. Keep my raw usage data private.
+
+Ask me “Which extras should appear on your public card?” Use a multi-select
+checklist if available. Otherwise, let me reply with numbers, all, none
+or defaults. Start with my saved choices or these first-install defaults.
+
+[ ] 1. Model names and token shares
+[ ] 2. Provider names and token shares
+[ ] 3. Percentage of input served from cache
+[x] 4. Gold star beside an active streak
+
+Always show the heatmap, active days and streaks. Wait for my choices,
+then show me a local preview. Let me revise it and confirm the destination
+and design before publishing. Schedule a daily morning refresh on this
+computer, alert me only on failure, and verify the published image and schedule.
+```
 
 [Manual installation and removal](INSTALL.md) · [Display options](card.example.toml) · [T3 usage documentation](https://github.com/pingdotgg/t3code/blob/main/docs/user/usage.md)
 

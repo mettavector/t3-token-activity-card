@@ -11,7 +11,7 @@ Use a private, persistent checkout on the computer where T3 records activity. Ru
 
 ## 2. Preview privately
 
-Copy card.example.toml to card.toml if missing. Ask whether to show models, providers, cached input percentage and the star. Keep all four Boolean keys. The star disappears when the current streak is zero.
+Copy card.example.toml to card.toml if missing. Offer the README checklist in one question, using saved settings when present. If the interface lacks checkboxes, accept a list such as `1, 4` (only those options enabled), `all`, `none` or `defaults` (the example settings). Wait for a clear response before editing. Map options 1 through 4 to `show_models`, `show_providers`, `show_cached_input` and `show_streak_star`, respectively. Keep all four Boolean keys. Rebuild the preview after any revision. The star disappears when the current streak is zero.
 
 Run `python -EsB card.py` and open preview.svg locally. Show the preview, target account and planned README diff to the owner. Explain that the SVG and old revisions will be public. Obtain approval before publishing. Never commit account.txt, card.toml, preview.svg, status files, logs or local reports.
 
