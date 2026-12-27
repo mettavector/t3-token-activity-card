@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="39" viewBox="0 0 840 39" preserveAspectRatio="none" role="img">
-  <title>Made with t3-usage-card</title>
+  <title>made with 💙 at t3-activity-card</title>
   <path fill="#0d1521" d="M0 0H840V23Q840 39 824 39H16Q0 39 0 23Z"/>
   <path stroke="#253245" d="M26 .5H814"/>
-  <text x="420" y="24" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#adbdcf">Made with <tspan fill="#a6d8ff" font-weight="600">t3-usage-card</tspan></text>
+  <text x="420" y="24" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#8798ad">made with 💙 at t3-activity-card</text>
 </svg>

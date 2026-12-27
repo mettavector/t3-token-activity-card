@@ -1,4 +1,4 @@
-# Install T3 Usage Card
+# Install T3 Activity Card
 
 Use a private, persistent checkout on the computer where T3 records activity. Run as your normal user. Use one publisher per profile. Substitute your Python 3.11+ interpreter for python throughout.
 
@@ -19,11 +19,11 @@ Run `python -EsB card.py` and open preview.svg locally. Show the preview, target
 
 Run `python -EsB publish.py --initial` from the checkout. This checks the preview against a fresh render. If it changed, preview again. The publisher refuses a different existing image on initial setup.
 
-The [generator](https://github.com/mettavector/t3-usage-card) includes its credit inside the SVG. Remove the separate footer image when upgrading. Add this once to the profile README, replacing LOGIN in both places. Preserve unrelated changes and follow repository review rules.
+The [generator](https://github.com/mettavector/t3-activity-card) includes its credit inside the SVG. Remove the separate footer image when upgrading. Add this once to the profile README, replacing LOGIN in both places. Preserve unrelated changes and follow repository review rules.
 
 ```markdown
 <p align="center">
-  <a href="https://github.com/mettavector/t3-usage-card"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Code activity over 90 complete UTC days" /></a>
+  <a href="https://github.com/mettavector/t3-activity-card"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Code activity over 90 complete UTC days" /></a>
 </p>
 ```
 
@@ -39,7 +39,7 @@ For a new install, create a recurring automation in T3 Code on the machine that 
 Run only "/absolute/path/to/python" -EsB "/absolute/path/to/publish.py" --daily
 from the installed checkout. Do not pull code, edit settings or create another
 schedule. If the command succeeds, send no alert. If it fails or cannot run,
-tell me the T3 Usage Card refresh failed. Keep logs and usage data private.
+tell me the T3 Activity Card refresh failed. Keep logs and usage data private.
 ```
 
 Verify the automation is enabled and confirm its next run time. Record its name for removal. Check status.json after the first scheduled run following a UTC date change. A same-day run can skip collection. If T3 cannot schedule the refresh, ask before switching to an OS scheduler.
