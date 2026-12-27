@@ -19,11 +19,11 @@ Run `python -EsB card.py` and open preview.svg locally. Show the preview, target
 
 Run `python -EsB publish.py --initial` from the checkout. This checks the preview against a fresh render. If it changed, preview again. The publisher refuses a different existing image on initial setup.
 
-Add this once to the profile README, replacing LOGIN in both places. Preserve unrelated changes and follow repository review rules.
+The [generator](https://github.com/mettavector/t3-usage-card) includes its credit inside the SVG. Remove the separate footer image when upgrading. Add this once to the profile README, replacing LOGIN in both places. Preserve unrelated changes and follow repository review rules.
 
 ```markdown
 <p align="center">
-  <a href="https://github.com/pingdotgg/t3code"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Code activity over 90 complete UTC days" /></a><a href="https://github.com/mettavector/t3-usage-card"><img src="https://raw.githubusercontent.com/mettavector/t3-usage-card/main/footer.svg" width="100%" align="middle" alt="Made with t3-usage-card" /></a>
+  <a href="https://github.com/pingdotgg/t3code"><img src="https://raw.githubusercontent.com/LOGIN/LOGIN/t3-activity/activity.svg" width="100%" align="middle" alt="T3 Code activity over 90 complete UTC days" /></a>
 </p>
 ```
 

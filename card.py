@@ -94,7 +94,7 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
     if show_providers: panels.append(('Providers',s['providers']))
     if show_models: panels.append(('Models',s['models']))
     step=(34,28,19)[len(panels)]
-    height=324 if panels else 280
+    height=363 if panels else 319
     root=ET.Element('svg',xmlns='http://www.w3.org/2000/svg',width='840',height=str(height),viewBox=f'0 0 840 {height}',preserveAspectRatio='none',role='img')
     ET.SubElement(root,'title').text='T3 Code · 90 days of token activity'
     ET.SubElement(root,'desc').text=f"{s['active']} active days. Current streak {s['current']} days. Best streak {s['best']} days. Relative daily volume by quartile. UTC."
@@ -106,8 +106,6 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
             'text-anchor':align,'fill':c}).text=str(t)
     muted='#a2b3c9'
     rect(0,0,840,height,'#0d1521',16)
-    # The linked credit strip completes the bottom corners.
-    rect(0,height-16,840,16,'#0d1521',0)
     rect(25,19,26,26,'#69beff',7)
     ET.SubElement(g,'path',fill=PROMPT[0],d=PROMPT[1])
     label(62,39,'T3 Code',20,weight=700)
@@ -161,6 +159,9 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
         label(x,y,n,21,'#87d2ff',700)
         gap=max(60,16*len(str(n))+5) if t=='cached input' else 38
         label(x+gap,y-1,t,14,muted)
+    rect(26,height-39,788,1,'#253245',0)
+    label(404,height-15,'Made with',13,'#adbdcf',400,'end')
+    label(408,height-15,'t3-usage-card',13,'#a6d8ff',600)
     return ET.tostring(root,encoding='utf-8')+b'\n'
 
 def yesterday():

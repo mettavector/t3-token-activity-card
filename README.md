@@ -3,7 +3,7 @@
 Show your last 90 days of [T3 Code](https://github.com/pingdotgg/t3code) activity on your GitHub profile. The card refreshes locally and publishes a single SVG without absolute token counts. This project is unofficial and independent of T3 Tools, Inc.
 
 <p align="center">
-  <a href="https://github.com/pingdotgg/t3code"><img src="example.svg" width="100%" align="middle" alt="Sample heatmap showing 90 days of synthetic agent activity and an 18-day streak" /></a><a href="https://github.com/mettavector/t3-usage-card"><img src="footer.svg" width="100%" align="middle" alt="Made with t3-usage-card" /></a>
+  <a href="https://github.com/pingdotgg/t3code"><img src="example.svg" width="100%" align="middle" alt="Sample heatmap showing 90 days of synthetic agent activity and an 18-day streak" /></a>
 </p>
 
 This preview uses synthetic data with all four extras enabled. Click the card to visit T3 Code.
@@ -12,7 +12,7 @@ This preview uses synthetic data with all four extras enabled. Click the card to
 <summary>See the default card with just the heatmap, active days and streaks</summary>
 
 <p align="center">
-  <a href="https://github.com/pingdotgg/t3code"><img src="example-default.svg" width="100%" align="middle" alt="Default T3 Usage Card with synthetic activity" /></a><a href="https://github.com/mettavector/t3-usage-card"><img src="footer.svg" width="100%" align="middle" alt="Made with t3-usage-card" /></a>
+  <a href="https://github.com/pingdotgg/t3code"><img src="example-default.svg" width="100%" align="middle" alt="Default T3 Usage Card with synthetic activity" /></a>
 </p>
 
 </details>
@@ -37,7 +37,7 @@ or defaults. Start with my saved choices or these first-install defaults.
 Always show the heatmap, active days and streaks. Wait for my choices,
 then show me a local preview. Let me revise it and confirm the destination
 and design before publishing. Link the image to https://github.com/pingdotgg/t3code.
-Use the two adjacent linked images in INSTALL.md to keep the credit clickable.
+Use the single image in INSTALL.md. Remove any previous separate credit strip.
 Check for an existing refresh schedule first. If one exists, keep it and
 verify it. Otherwise, create a T3 Code automation to run publish.py --daily
 every morning on this computer, following INSTALL.md.
@@ -49,7 +49,7 @@ Verify the published image and next run time. Alert me only on failure.
 
 ## How it works
 
-Python reads a local T3 token report and draws a self-contained SVG. Git publishes only activity.svg on a dedicated branch of your existing profile repository. The README joins the activity image to a static credit strip so each has its own link. The setup prompt uses a T3 Code automation for new installs. Each run can consume agent tokens. If you prefer zero recurring AI calls, choose the optional OS scheduler in [INSTALL.md](INSTALL.md#optional-os-scheduler).
+Python reads a local T3 token report and draws a self-contained SVG. Git publishes only activity.svg on a dedicated branch of your existing profile repository. The credit is part of the same image. The setup prompt uses a T3 Code automation for new installs. Each run can consume agent tokens. If you prefer zero recurring AI calls, choose the optional OS scheduler in [INSTALL.md](INSTALL.md#optional-os-scheduler).
 
 - Each square represents one of the last 90 complete UTC days on this machine. Brighter blues mean higher token volume relative to other active days. Empty squares mean no recorded activity.
 - The current streak ends yesterday UTC. Both streaks are limited to the displayed window.

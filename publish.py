@@ -28,7 +28,7 @@ def destination(login):
 def validate(svg):
     require(len(svg)<24000)
     xml=ET.fromstring(svg)
-    labels={'T3 Code','Token activity','Unofficial','T3 Code · 90 days of token activity','Less','More',
+    labels={'Made with','t3-usage-card','T3 Code','Token activity','Unofficial','T3 Code · 90 days of token activity','Less','More',
             'Mon','Wed','Fri','Providers','Models','Other','active days','day streak',
             'best streak (days)','cached input','—',*MODELS.values(),*PROVIDERS.values()}
     month='(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)'
@@ -47,7 +47,7 @@ def validate(svg):
                 require(el.tag==ns+'g' and v in ('translate(220 285)','translate(305 285)',
                                                   'translate(591 141)','translate(591 163)'))
             elif k=='fill': require(re.fullmatch('#[a-f0-9]{6}',v))
-            else: require(v in {'viewBox':['0 0 840 324','0 0 840 280'],'preserveAspectRatio':['none'],'role':['img'],'text-anchor':['start','end'],
+            else: require(v in {'viewBox':['0 0 840 363','0 0 840 319'],'preserveAspectRatio':['none'],'role':['img'],'text-anchor':['start','end'],
                                'font-family':["system-ui, -apple-system, 'Segoe UI', sans-serif"]}.get(k,[]))
         t=el.text
         if t and t not in labels:

@@ -16,15 +16,17 @@ def fixture():
         sources=[dict(status='ok',malformedRecords=0,skippedFiles=0)],totalTokens=520,totals={k:5*v for k,v in rows[0]['totals'].items()})
 
 class TestCard(unittest.TestCase):
-    def test_card_and_footer_fill_rounded_viewports(self):
-        # Independently rounded image heights must not produce side gutters.
+    def test_integrated_credit(self):
         summary=card.summarize(fixture(),END)
-        footer=Path(__file__).with_name('footer.svg').read_bytes()
-        for svg in (footer,card.render(summary),
-                    card.render(summary,show_models=False,show_providers=False)):
+        for panels in (True,False):
+            svg=card.render(summary,show_models=panels,show_providers=panels)
+            publish.validate(svg)
             root=card.ET.fromstring(svg)
-            self.assertEqual(root.get('width'),'840')
-            self.assertEqual(root.get('preserveAspectRatio'),'none')
+            height=int(root.get('height'))
+            self.assertEqual(root.find('.//{*}rect').get('height'),str(height))
+            credit=[t for t in root.findall('.//{*}text') if t.text in ('Made with','t3-usage-card')]
+            self.assertEqual([t.text for t in credit],['Made with','t3-usage-card'])
+            self.assertTrue(all(int(t.get('y'))==height-15 for t in credit))
 
     def test_header(self):
         svg=card.render(card.summarize(fixture(),END))
