@@ -81,9 +81,7 @@ OPTIONS = ('show_models','show_providers','show_cached_input','show_streak_star'
 # Fixed shapes keep custom SVG markup out of the configuration.
 PROMPT = ('#0d1521','M30 27L32 25L39 32L32 39L30 37L35 32Z M39 36H46V39H39Z')
 STAR = (
-    ('#dc820c','M12 3 Q13 3 14 5 L17 10 L23 11 Q25 12 23 14 L19 18 L20 24 Q20 26 17 25 L12 22 L7 25 Q4 26 4 24 L5 18 L1 14 Q-1 12 1 11 L7 10 L10 5 Q11 3 12 3Z'),
-    ('#ffc83d','M12 0 Q13 0 14 2 L17 7 L23 8 Q25 9 23 11 L19 15 L20 21 Q20 23 17 22 L12 19 L7 22 Q4 23 4 21 L5 15 L1 11 Q-1 9 1 8 L7 7 L10 2 Q11 0 12 0Z'),
-    ('#fff2a5','M12 3 L12 11 L4 10 L9 9Z'),
+    ('#ffc83d','M12 3L15 9L22 10L17 15L18 22L12 19L6 22L7 15L2 10L9 9Z'),
 )
 def settings(path):
     options = tomllib.loads(path.read_text(encoding='utf-8'))
@@ -91,7 +89,7 @@ def settings(path):
         raise ValueError('card.toml must contain all four true/false switches')
     return options
 
-def render(s, *, show_models=True, show_providers=True, show_cached_input=True, show_streak_star=True):
+def render(s, *, show_models=True, show_providers=True, show_cached_input=True, show_streak_star=False):
     panels=[]
     if show_providers: panels.append(('Providers',s['providers']))
     if show_models: panels.append(('Models',s['models']))
@@ -156,7 +154,7 @@ def render(s, *, show_models=True, show_providers=True, show_cached_input=True, 
             star=ET.SubElement(g,'g',transform=f'translate({x} {y-20})')
             for color,path in STAR:
                 ET.SubElement(star,'path',d=path,fill=color)
-            x+=32
+            x+=29
         label(x,y,n,21,'#87d2ff',700)
         gap=max(60,16*len(str(n))+5) if t=='cached input' else 38
         label(x+gap,y-1,t,14,muted)

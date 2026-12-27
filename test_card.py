@@ -60,7 +60,7 @@ class TestCard(unittest.TestCase):
                 svg=card.render(s,**opts)
                 publish.validate(svg)
                 for labels,enabled in zip([(b'Models',b'Astra 6.3'),(b'Providers',b'Codex'),
-                                           (b'cached input',b'80%'),(b'#dc820c',b'#ffc83d')],flags):
+                                           (b'cached input',b'80%'),(b'#ffc83d',)],flags):
                     for token in labels:self.assertEqual(token in svg,enabled)
                 self.assertIn(b'day streak',svg)
                 self.assertIn(b'best streak',svg)
@@ -72,7 +72,10 @@ class TestCard(unittest.TestCase):
         self.assertEqual(card.render(s,**hidden),card.render(s|{'providers':None,'models':None,'cache':'PRIVATE'},**hidden))
 
     def test_star_filter(self):
-        svg=card.render(card.summarize(fixture(),END))
+        s=card.summarize(fixture(),END)
+        self.assertNotIn(b'#ffc83d',card.render(s))
+        svg=card.render(s,show_streak_star=True)
+        self.assertEqual(svg.count(b'<path'),2)  # Terminal and flat star
         for bad in [svg.replace(b'M12 3',b'M12 4'),svg.replace(b'translate(',b'rotate('),
                     svg.replace(b'<path ',b'<path onclick="private" ')]:
             with self.assertRaises(ValueError):publish.validate(bad)

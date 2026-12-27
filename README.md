@@ -4,7 +4,7 @@ A self-updating GitHub profile card for people who use [T3 Code](https://github.
 
 ![Sample heatmap showing 90 days of synthetic agent activity and an 18-day streak](example.svg)
 
-The example uses synthetic data with every option enabled. By default the card shows your daily activity pattern, active days and streaks. Provider names, model names and cache percentage are opt-in.
+The example uses synthetic data with every option enabled. By default the card shows your daily activity pattern, active days and streaks. Provider names, model names, cache percentage and the streak star are opt-in.
 
 ## Install with one prompt
 
@@ -21,7 +21,7 @@ or defaults. Start with my saved choices or these first-install defaults.
 [ ] 1. Model names and token shares
 [ ] 2. Provider names and token shares
 [ ] 3. Percentage of input served from cache
-[x] 4. Gold star beside an active streak
+[ ] 4. Flat gold star beside an active streak
 
 Always show the heatmap, active days and streaks. Wait for my choices,
 then show me a local preview. Let me revise it and confirm the destination

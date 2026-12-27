@@ -1,4 +1,4 @@
 show_models = false
 show_providers = false
 show_cached_input = false
-show_streak_star = true
+show_streak_star = false
