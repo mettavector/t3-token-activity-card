@@ -29,7 +29,24 @@ Add this once to the profile README, replacing LOGIN in both places. Preserve un
 
 Verify the remote image with `gh api 'repos/LOGIN/LOGIN/contents/activity.svg?ref=t3-activity' --jq .sha` against `git hash-object preview.svg`. Check the README link and the rendered profile. GitHub may cache the last image.
 
-## 4. Schedule locally
+## 4. Schedule a T3 Code automation
+
+Check T3 automations and local OS schedules for this profile. Keep a working schedule in place. If one is broken, diagnose it before replacing it. Never run two publishers for the same profile.
+
+For a new install, create a recurring automation in T3 Code on the machine that holds the usage data. Choose 08:17 local time every day, including weekends. Use the same account and CLI paths as the preview. Replace both paths in this task prompt with verified absolute paths and adapt quoting to the local shell.
+
+```text
+Run only "/absolute/path/to/python" -EsB "/absolute/path/to/publish.py" --daily
+from the installed checkout. Do not pull code, edit settings or create another
+schedule. If the command succeeds, send no alert. If it fails or cannot run,
+tell me the T3 Usage Card refresh failed. Keep logs and usage data private.
+```
+
+Verify the automation is enabled and confirm its next run time. Record its name for removal. Check status.json after the first scheduled run following a UTC date change. A same-day run can skip collection. If T3 cannot schedule the refresh, ask before switching to an OS scheduler.
+
+### Optional OS scheduler
+
+Use this option only when requested. It runs Python directly without a recurring agent turn.
 
 Use absolute paths for the interpreter and daily.py. Ensure the task PATH includes the directories of git, gh and t3. Use the same operating system account and home directory as the preview. Keep the checkout private and never auto-pull code before a scheduled run.
 
@@ -43,4 +60,4 @@ Verify the scheduled environment can locate the CLIs. A same-day success skips c
 
 Edit card.toml and preview again before making more data visible. Run `python -EsB publish.py --daily` to refresh. A failed refresh can be retried the same way. Check for missing providers, CLI version changes or a changed login before retrying. Never reset the source count just to bypass a failed check.
 
-To uninstall, unload and remove only the installed schedule, remove the README embed and optionally remove the local checkout. Deleting the remote branch requires separate approval and cannot guarantee removal of cached or copied images.
+To uninstall, delete the T3 automation or remove only the OS schedule installed for this card, remove the README embed and optionally remove the local checkout. Deleting the remote branch requires separate approval and cannot guarantee removal of cached or copied images.

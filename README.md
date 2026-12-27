@@ -19,7 +19,7 @@ This preview uses synthetic data with all four extras enabled. Click the card to
 
 ## Install with one prompt
 
-You need an existing public GitHub profile repository, Python 3.11+, Git, authenticated GitHub CLI and the T3 CLI. Paste this into a coding agent on the computer where you use T3 Code.
+You need an existing public GitHub profile repository, Python 3.11+, Git, authenticated GitHub CLI and the T3 CLI. Paste this into T3 Code on the computer where you use T3 Code.
 
 ```text
 Install https://github.com/mettavector/t3-usage-card for my GitHub profile.
@@ -38,14 +38,18 @@ Always show the heatmap, active days and streaks. Wait for my choices,
 then show me a local preview. Let me revise it and confirm the destination
 and design before publishing. Link the image to https://github.com/pingdotgg/t3code.
 Use the two adjacent linked images in INSTALL.md to keep the credit clickable.
-Schedule a daily morning refresh on this computer, alert me only on failure, and verify the published image and schedule.
+Check for an existing refresh schedule first. If one exists, keep it and
+verify it. Otherwise, create a T3 Code automation to run publish.py --daily
+at 08:17 every morning (local time) on this computer, following INSTALL.md.
+If T3 scheduling is unavailable, ask before using an OS scheduler.
+Verify the published image and next run time. Alert me only on failure.
 ```
 
 [Manual installation and removal](INSTALL.md) · [Display options](card.example.toml) · [T3 usage documentation](https://github.com/pingdotgg/t3code/blob/main/docs/user/usage.md)
 
 ## How it works
 
-Python reads a local T3 token report and draws a self-contained SVG. Git publishes only activity.svg on a dedicated branch of your existing profile repository. The README joins the activity image to a static credit strip so each has its own link. A native scheduler runs Python locally with no recurring AI calls or hosted runner.
+Python reads a local T3 token report and draws a self-contained SVG. Git publishes only activity.svg on a dedicated branch of your existing profile repository. The README joins the activity image to a static credit strip so each has its own link. The setup prompt uses a T3 Code automation for new installs. Each run can consume agent tokens. If you prefer zero recurring AI calls, choose the optional OS scheduler in [INSTALL.md](INSTALL.md#optional-os-scheduler).
 
 - Each square represents one of the last 90 complete UTC days on this machine. Brighter blues mean higher token volume relative to other active days. Empty squares mean no recorded activity.
 - The current streak ends yesterday UTC. Both streaks are limited to the displayed window.
@@ -56,6 +60,6 @@ Python reads a local T3 token report and draws a self-contained SVG. Git publish
 
 ## Compatibility
 
-Python 3.11+, Git, GitHub CLI and a working T3 CLI with UTC token report contract v6. Tested locally on macOS. Linux and Windows scheduling instructions are experimental. Desktop notifications are best effort and require an active session. A machine that never wakes cannot report a missed run.
+Python 3.11+, Git, GitHub CLI and a working T3 CLI with UTC token report contract v6. The macOS LaunchAgent has been tested locally. The T3 automation instructions still need an unattended run to confirm end-to-end operation. Linux and Windows scheduling instructions are experimental. Desktop notifications are best effort and require an active session. A machine that never wakes cannot report a missed run.
 
 Run `python -B -m unittest` for offline tests, including a disposable local Git remote. Run `python -B example.py` to regenerate the synthetic previews.
